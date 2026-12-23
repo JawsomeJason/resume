@@ -1,0 +1,19 @@
+---
+import { sectionCode } from "../resume.ts";
+
+interface Props {
+  id: string;
+  heading: { code: string; title: string };
+  count: number;
+}
+
+const { id, heading, count } = Astro.props;
+---
+
+<section aria-labelledby={id}>
+  <div class="bar">
+    <p class="code" aria-hidden="true">{sectionCode(heading.code, count)}</p>
+    <h2 id={id}>{heading.title}</h2>
+  </div>
+  <slot />
+</section>

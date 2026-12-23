@@ -1,0 +1,11 @@
+---
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+const newTab = href.startsWith("https:") && { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<a class={className} href={href} {...newTab}><slot /></a>

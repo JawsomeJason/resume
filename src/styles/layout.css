@@ -1,0 +1,377 @@
+:root {
+  background: var(--ground);
+  color-scheme: dark;
+}
+
+body {
+  container-type: inline-size;
+  color: var(--text);
+  font: var(--body);
+}
+
+main {
+  display: grid;
+  grid-template-columns:
+    [pill] var(--pill) [side] var(--side) [side-end] var(--rail-gap)
+    [accent] var(--accent-width) [accent-end] var(--field-gap) [field] minmax(0, 1fr) [end];
+  row-gap: var(--gap);
+  max-width: calc(612 * var(--u));
+  margin-inline: auto;
+  padding: calc(36.2 * var(--u)) var(--end) calc(15.8 / 612 * 100cqi) var(--start);
+}
+
+header,
+section,
+.bar,
+.entry,
+.degree {
+  display: grid;
+  grid-column: pill / end;
+  grid-template-columns: subgrid;
+}
+
+section {
+  row-gap: var(--gap);
+}
+
+.elbow {
+  grid-area: 1 / side / auto / field;
+  margin-inline-end: calc(-5.6 * var(--u));
+}
+
+h1,
+header::before,
+header::after {
+  grid-area: 1 / field;
+  height: calc(36.3 * var(--h));
+}
+
+h1 {
+  z-index: 1;
+  justify-self: start;
+  margin-inline-start: calc(20.4 * var(--h));
+  background: var(--ground);
+  color: var(--accent);
+  font-size: calc(41.4 * var(--h));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+header::before,
+header::after {
+  content: "";
+  justify-self: end;
+  background: var(--frame);
+}
+
+header::before {
+  width: calc(55.9 * var(--h));
+  margin-inline-end: calc(29.3 * var(--h));
+}
+
+header::after {
+  width: calc(26.4 * var(--h));
+  border-radius: 0 calc(18 * var(--h)) calc(18 * var(--h)) 0;
+}
+
+.bar {
+  align-items: center;
+  height: calc(22.6 * var(--u));
+}
+
+.bar::before,
+.bar::after {
+  content: "";
+  grid-row: 1;
+  align-self: stretch;
+  background: var(--accent);
+}
+
+.bar::before {
+  grid-column: side;
+}
+
+.bar::after {
+  grid-column: accent;
+}
+
+.code {
+  z-index: 1;
+  grid-area: 1 / side;
+  justify-self: end;
+  margin-inline-end: calc(4.5 * var(--u));
+  color: var(--ground);
+  font-size: calc(7 * var(--u));
+  letter-spacing: calc(0.3 * var(--u));
+}
+
+h2 {
+  grid-area: 1 / field;
+  padding-inline-start: var(--indent);
+  color: var(--accent);
+  font-size: calc(17 * var(--u));
+  line-height: 1;
+  letter-spacing: calc(0.3 * var(--u));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.block {
+  grid-column: side;
+  padding: calc(2.2 * var(--u)) calc(4.5 * var(--u));
+  text-decoration: none;
+}
+
+.detail {
+  grid-column: field;
+  padding: calc(1.5 * var(--u)) 0 0 var(--indent);
+}
+
+.title {
+  font-size: calc(8.4 * var(--u));
+  line-height: 1.25;
+}
+
+.title small {
+  font-size: calc(6.7 * var(--u));
+}
+
+.points {
+  margin-block-start: var(--gap);
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-inline-start: calc(9 * var(--u));
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  inset: calc(4 * var(--u)) auto auto 0;
+  width: calc(3.6 * var(--u));
+  height: calc(4.8 * var(--u));
+  background: var(--text);
+}
+
+.points a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.125em;
+  transition: color 0.15s ease;
+}
+
+.points a:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+.logos {
+  display: flex;
+  grid-column: field;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(10 * var(--u));
+  min-height: calc(37.8 * var(--u));
+  margin-inline: calc(33.6 * var(--u)) calc(9 * var(--u));
+  list-style: none;
+}
+
+.logos img {
+  display: block;
+  width: auto;
+  height: calc(var(--height) * var(--u));
+}
+
+.logos a {
+  display: block;
+  transition: opacity 0.15s ease;
+}
+
+.logos a:hover {
+  opacity: 0.75;
+}
+
+.logos a:focus-visible {
+  outline-offset: calc(2 * var(--u));
+}
+
+.contacts,
+.skills {
+  display: grid;
+  grid-row: 2;
+  gap: var(--gap) calc(28.1 * var(--u));
+  grid-auto-rows: calc(20 * var(--u));
+  align-content: start;
+  align-items: center;
+  list-style: none;
+}
+
+.contacts {
+  grid-column: pill / side-end;
+}
+
+.skills {
+  grid-column: field;
+  grid-template-columns: calc(189.1 * var(--u)) minmax(0, 1fr);
+}
+
+.degree::before {
+  content: "";
+  box-sizing: content-box;
+  grid-area: 1 / side / span 2;
+  height: calc(43.7 * var(--u));
+  border: calc(0.6 * var(--u)) solid var(--block);
+}
+
+.degree {
+  grid-template-rows: auto 1fr;
+}
+
+.degree > * {
+  grid-column: field;
+  padding-inline-start: var(--indent);
+}
+
+.degree .title {
+  margin-block-start: calc(3 * var(--u));
+  font-size: calc(8.8 * var(--u));
+  line-height: 1.4;
+}
+
+.school {
+  color: var(--dim);
+  line-height: 1.6;
+}
+
+@container (max-width: 76.49rem) {
+  .skills {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 158 * var(--u)), 1fr));
+  }
+
+  .logos {
+    margin-inline: var(--indent) 0;
+  }
+
+  .logos img {
+    height: calc(var(--height) * min(var(--u), 0.2cqi));
+  }
+}
+
+/* The sidebar shrinks to a rail. A labelled block becomes a bar that bends down into it. */
+@container (max-width: 47.99rem) {
+  main {
+    padding-block-start: calc(8 * var(--u));
+  }
+
+  .code {
+    display: none;
+  }
+
+  h2 {
+    font-size: min(17 * var(--u), 8.4cqi);
+  }
+
+  .block:has(h3) {
+    grid-column: side / end;
+  }
+
+  .entry:has(h3)::before {
+    content: "";
+    grid-area: 2 / side;
+    background: var(--block);
+  }
+
+  .entry:has(h3) > :last-child {
+    grid-row: 2;
+  }
+
+  .detail {
+    padding-block-start: calc(4 * var(--u));
+  }
+
+  .logos {
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: calc(8 * var(--u)) calc(14 * var(--u));
+    padding-block: calc(8 * var(--u));
+  }
+
+  .logos img {
+    height: calc(var(--height) * var(--u));
+  }
+
+  .skills {
+    grid-column: side / end;
+  }
+
+  .meter span {
+    width: min(5.8 * var(--u), 2.9cqi);
+  }
+
+  .contacts {
+    grid-area: 3 / side / auto / end;
+  }
+
+  .label {
+    width: calc(37 * var(--u));
+    margin-inline-start: 0;
+    text-align: end;
+  }
+
+  .value {
+    flex: 1;
+    font-size: calc(8 * var(--u));
+  }
+
+  .degree::before {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  body {
+    --ground: Canvas;
+    --frame: CanvasText;
+    --block: CanvasText;
+    --accent: CanvasText;
+    --text: CanvasText;
+    --dim: CanvasText;
+  }
+
+  .block,
+  .value,
+  .code,
+  .meter span {
+    border: 1px solid;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .meter .lit {
+    background: CanvasText;
+  }
+
+  a[href],
+  a[href] .value {
+    color: LinkText;
+  }
+}
+
+/* The logos are white on transparent. */
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .logos img {
+    filter: invert(1);
+  }
+}

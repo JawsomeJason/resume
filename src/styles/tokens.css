@@ -1,0 +1,55 @@
+/* Colors come from the theme in resume.config.ts. Lengths are points of the printed page, 612 wide. */
+:root {
+  --u: 0.125rem;
+  --gap: calc(3 * var(--u));
+
+  --display: 400 1rem var(--font-display);
+  --body: 300 calc(8 * var(--u)) / calc(13.7 * var(--u)) var(--font-body);
+}
+
+/* Set on main, because the body is the container it measures. */
+main {
+  --start: calc(21.4 * var(--u));
+  --pill: calc(14.8 * var(--u));
+  --side: calc(112.8 * var(--u));
+  --accent-width: calc(8.9 * var(--u));
+  --rail-gap: calc(3.3 * var(--u));
+  --field-gap: calc(3.9 * var(--u));
+  --end: calc(33.4 * var(--u));
+  --indent: calc(12.2 * var(--u));
+
+  /* The header's own point. It shrinks when the name and the end caps no longer fit beside the elbow. */
+  --field: calc(
+    min(100cqi, 612 * var(--u)) - var(--start) - var(--pill) - var(--side) - var(--rail-gap) - var(--accent-width) -
+      var(--field-gap) - var(--end)
+  );
+  --h: min(var(--u), var(--field) / (105.6 + 15.78 * var(--letters)));
+}
+
+@container (max-width: 76.49rem) {
+  main {
+    --start: calc(8 * var(--u));
+    --end: calc(8 * var(--u));
+  }
+}
+
+@container (max-width: 47.99rem) {
+  main {
+    --start: calc(4 * var(--u));
+    --pill: 0px;
+    --side: calc(10 * var(--u));
+    --rail-gap: var(--gap);
+    --accent-width: calc(4 * var(--u));
+    --field-gap: var(--gap);
+    --end: calc(4 * var(--u));
+    --indent: calc(2 * var(--u));
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}

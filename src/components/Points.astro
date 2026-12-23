@@ -1,0 +1,20 @@
+---
+import type { Line } from "../resume.ts";
+import Link from "./Link.astro";
+
+interface Props {
+  points: Line[];
+}
+
+const { points } = Astro.props;
+---
+
+<ul class="points" role="list">
+  {
+    points.map((point) => (
+      <li>
+        {[point].flat().map((part) => (typeof part === "string" ? part : <Link href={part.href}>{part.text}</Link>))}
+      </li>
+    ))
+  }
+</ul>

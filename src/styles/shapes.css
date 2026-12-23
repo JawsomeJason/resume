@@ -1,0 +1,163 @@
+/* An arm and a leg share the outer curve. The background is the small inner curve between them. */
+.elbow {
+  --curve: min(30 * var(--h), var(--side)) min(32 * var(--h), var(--side));
+  position: relative;
+  height: calc(57.9 * var(--h));
+  background: radial-gradient(circle at 100% 100%, #0000 calc(8 * var(--h)), var(--frame) calc(8 * var(--h) + 0.5px))
+    var(--side) calc(36.3 * var(--h)) / calc(8 * var(--h)) calc(8 * var(--h)) no-repeat;
+}
+
+.elbow::before,
+.elbow::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  border-start-start-radius: var(--curve);
+  background: var(--frame);
+}
+
+.elbow::before {
+  width: 100%;
+  height: calc(36.3 * var(--h));
+}
+
+.elbow::after {
+  width: var(--side);
+  height: 100%;
+}
+
+h1,
+h2,
+h3,
+.code,
+.title,
+.name,
+.label,
+.value {
+  font: var(--display);
+}
+
+h1,
+h2,
+.code,
+.title,
+.name,
+.label {
+  text-box: trim-both cap alphabetic;
+}
+
+.block,
+.contact .value {
+  background: var(--block);
+  color: var(--ground);
+  text-align: end;
+  text-transform: uppercase;
+}
+
+.block h3 {
+  font-size: calc(7.6 * var(--u));
+  letter-spacing: calc(0.2 * var(--u));
+}
+
+.skill {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+.skill.full {
+  color: var(--text);
+}
+
+.skill::before,
+.skill::after {
+  content: "";
+  width: calc(8.4 * var(--u));
+  height: calc(9.6 * var(--u));
+  background: currentColor;
+}
+
+.skill::before {
+  margin-inline-end: calc(3.2 * var(--u));
+  border-radius: calc(8 * var(--u)) 0 0 calc(8 * var(--u));
+}
+
+.skill::after {
+  margin-inline-start: calc(2 * var(--u));
+  border-radius: 0 calc(8 * var(--u)) calc(8 * var(--u)) 0;
+}
+
+.name {
+  flex: 1;
+  font-size: calc(9.7 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.meter {
+  display: flex;
+  gap: calc(1 * var(--u));
+}
+
+.meter span {
+  width: calc(5.8 * var(--u));
+  height: calc(9.6 * var(--u));
+  background: var(--text);
+}
+
+.meter .lit {
+  background: var(--block);
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  height: calc(20 * var(--u));
+  color: var(--text);
+  text-decoration: none;
+}
+
+.contact::before {
+  content: "";
+  width: calc(14.8 * var(--u));
+  height: calc(16.1 * var(--u));
+  border-radius: calc(10 * var(--u)) 0 0 calc(10 * var(--u));
+  background: var(--block);
+}
+
+.label {
+  margin-inline: auto calc(7 * var(--u));
+  font-size: calc(16.4 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: calc(0.2 * var(--u));
+  text-transform: uppercase;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  width: calc(68.4 * var(--u));
+  height: 100%;
+  padding-inline-end: calc(5 * var(--u));
+  font-size: calc(6 * var(--u));
+  letter-spacing: calc(0.2 * var(--u));
+}
+
+a.block,
+.contact::before,
+.value {
+  transition: filter 0.15s ease;
+}
+
+a.block:hover,
+.contact:hover::before,
+.contact:hover .value {
+  filter: brightness(1.18);
+}
+
+:is(.block, .contact, .logos a):focus-visible {
+  outline: calc(1.2 * var(--u)) solid var(--accent);
+  outline-offset: calc(1 * var(--u));
+}

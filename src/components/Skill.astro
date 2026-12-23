@@ -1,0 +1,15 @@
+---
+import type { Resume } from "../resume.ts";
+
+type Props = Resume["skills"]["items"][number] & { outOf: string };
+
+const { label, level, outOf } = Astro.props;
+const segments = Array.from({ length: 10 }, (_, i) => i < level);
+---
+
+<li class:list={["skill", { full: level === 10 }]}>
+  <span class="name">{label}</span>
+  <span class="meter" role="img" aria-label={`${level} ${outOf}`}>
+    {segments.map((lit) => <span class:list={{ lit }} />)}
+  </span>
+</li>

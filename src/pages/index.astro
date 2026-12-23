@@ -1,0 +1,76 @@
+---
+import "../styles/index.css";
+import { Font } from "astro:assets";
+import resume from "../../resume.config.ts";
+import Entry from "../components/Entry.astro";
+import Link from "../components/Link.astro";
+import Logos from "../components/Logos.astro";
+import Points from "../components/Points.astro";
+import RoleEntry from "../components/Role.astro";
+import Section from "../components/Section.astro";
+import Skill from "../components/Skill.astro";
+import { letterCount } from "../resume.ts";
+
+const { site, theme, name, recent, experience, skills, contact, education } = resume;
+const { present, roles, previous } = experience;
+const colors = Object.entries(theme).map(([role, color]) => `--${role}: ${color}`);
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="${theme.accent}" d="M0 16V8a8 8 0 0 1 8-8h8v5h-7a2 2 0 0 0-2 2v9z"/></svg>`;
+---
+
+<!doctype html>
+<html lang={site.lang} style={[...colors, `--letters: ${letterCount(name)}`].join("; ")}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content={theme.ground} />
+    <link rel="canonical" href={site.url} />
+    <link rel="icon" type="image/svg+xml" href={`data:image/svg+xml,${encodeURIComponent(icon)}`} />
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="elbow"></div>
+        <h1>{name}</h1>
+      </header>
+      <Section id="recent" heading={recent} count={recent.points.length}>
+        <Entry>
+          <div class="detail"><Points points={recent.points} /></div>
+        </Entry>
+      </Section>
+      <Section id="experience" heading={experience} count={roles.length + 1}>
+        {roles.map((role) => <RoleEntry role={role} lang={site.lang} present={present} />)}
+        <Logos {...previous} />
+      </Section>
+      <Section id="skills" heading={skills} count={skills.items.length}>
+        <ul class="skills" role="list">
+          {skills.items.map((item) => <Skill {...item} outOf={skills.outOf} />)}
+        </ul>
+        <ul class="contacts" role="list" aria-label={contact.label}>
+          {
+            contact.items.map(({ label, text, href }) => (
+              <li>
+                <Link class="contact" href={href}>
+                  <span class="label">{label}</span> <span class="value">{text}</span>
+                </Link>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+      <Section id="education" heading={education} count={education.items.length}>
+        {
+          education.items.map(({ degree, school }) => (
+            <div class="degree">
+              <p class="title">{degree}</p>
+              <p class="school">{school}</p>
+            </div>
+          ))
+        }
+      </Section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import Link from "./Link.astro";
+
+interface Props {
+  label?: string;
+  href?: string;
+}
+
+const { label, href } = Astro.props;
+---
+
+<article class="entry">
+  {href && <Link class="block" href={href}><h3>{label}</h3></Link>}
+  {!href && <div class="block">{label && <h3>{label}</h3>}</div>}
+  <slot />
+</article>

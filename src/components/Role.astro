@@ -1,0 +1,22 @@
+---
+import { formatMonth, type Role } from "../resume.ts";
+import Entry from "./Entry.astro";
+import Points from "./Points.astro";
+
+interface Props {
+  role: Role;
+  lang: string;
+  present: string;
+}
+
+const { role, lang, present } = Astro.props;
+const start = formatMonth(role.start, lang);
+const end = role.end ? formatMonth(role.end, lang) : present;
+---
+
+<Entry label={role.employer} href={role.href}>
+  <div class="detail">
+    <p class="title">{role.title}<small>{` / ${start}–${end} / ${role.location}`}</small></p>
+    <Points points={role.points} />
+  </div>
+</Entry>

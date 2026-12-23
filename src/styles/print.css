@@ -1,0 +1,116 @@
+@page {
+  size: letter;
+  margin: 0.5in 0.6in;
+}
+
+body {
+  color: #000;
+  font: 300 9.5pt / 1.32 var(--font-body);
+}
+
+/* Contact details move up under the name. */
+main,
+section:has(.contacts) {
+  display: contents;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main > *,
+section > * {
+  order: 2;
+}
+
+header {
+  order: 0;
+}
+
+.contacts {
+  order: 1;
+}
+
+.elbow,
+.code,
+.meter span {
+  display: none;
+}
+
+.meter::after {
+  content: " " attr(aria-label);
+}
+
+h1,
+h2,
+h3,
+.title,
+.label {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 26pt;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 13pt;
+}
+
+h3,
+.title,
+.label {
+  font-size: inherit;
+}
+
+.title small {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+}
+
+.bar {
+  margin-block: 0.8em 0.4em;
+  border-block-start: 2pt solid;
+  break-after: avoid;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 1.3in 1fr;
+  column-gap: 0.15in;
+  margin-block-end: 0.6em;
+  break-inside: avoid;
+}
+
+.entry > :last-child {
+  grid-column: 2;
+}
+
+.points li {
+  margin-inline-start: 1.1em;
+  list-style: square;
+}
+
+.contacts,
+.skills,
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 1.6em;
+  list-style: none;
+}
+
+/* The logos are white on transparent. */
+.logos img {
+  width: auto;
+  height: calc(var(--height) * 0.8pt);
+  filter: invert(1);
+}

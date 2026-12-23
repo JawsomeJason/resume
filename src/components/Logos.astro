@@ -1,0 +1,22 @@
+---
+import type { ImageMetadata } from "astro";
+import type { Resume } from "../resume.ts";
+import Entry from "./Entry.astro";
+import Link from "./Link.astro";
+
+type Props = Resume["experience"]["previous"];
+
+const files = import.meta.glob<ImageMetadata>("../logos/*.png", { eager: true, import: "default" });
+const { label, logos } = Astro.props;
+const images = logos.map(({ file, name, height, href }) => {
+  const image = files[`../logos/${file}`];
+  if (!image) throw new Error(`resume.config.ts names a logo that is not in src/logos: ${file}`);
+  return { href, img: { src: image.src, width: image.width, height: image.height, alt: name, style: `--height: ${height}` } };
+});
+---
+
+<Entry label={label}>
+  <ul class="logos" role="list">
+    {images.map(({ href, img }) => <li>{href ? <Link href={href}><img {...img} /></Link> : <img {...img} />}</li>)}
+  </ul>
+</Entry>
