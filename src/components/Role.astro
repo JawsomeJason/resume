@@ -16,7 +16,7 @@ const end = role.end ? formatMonth(role.end, lang) : present;
 
 <Entry label={role.employer} href={role.href}>
   <div class="detail">
-    <p class="title">{role.title}<small>{` / ${start}–${end} / ${role.location}`}</small></p>
+    <p class="title">{role.title}<small>{` / ${start}–${end}`}</small></p>
     <Points points={role.points} />
   </div>
 </Entry>
