@@ -94,7 +94,7 @@ export default defineResume({
         href: "https://cloverhealth.com",
         title: "Senior Front-End Engineer",
         start: "2018-02",
-        end: "2019-06",
+        end: "2019-05",
         points: [
           ["Led accessibility and redesign work for ", { text: "cloverhealth.com", href: "https://cloverhealth.com" }, " during the public enrollment period."],
           "Recouped provider payments rose over 300% year over year, on payments recovered from medical firms that billed incorrectly or gamed billing codes.",
