@@ -22,7 +22,6 @@ const role = z
     title: text,
     start: month,
     end: month.optional(),
-    location: text,
     points: z.array(line).min(1),
   })
   .refine((r) => !r.end || r.end >= r.start, { path: ["end"], message: "A role cannot end before it starts" });
