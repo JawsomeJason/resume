@@ -59,7 +59,7 @@ export default defineResume({
         href: "https://humu.com",
         title: "Senior Front-End Engineer",
         start: "2022-06",
-        end: "2023-03",
+        end: "2023-01",
         points: [
           "Led front-end tech specs and planning for the Insights user-engagement reports for administrators.",
           "Major contributor and evangelist for the Humu Design System component library using Material UI.",
@@ -164,6 +164,6 @@ export default defineResume({
   education: {
     code: "EC",
     title: "Education",
-    items: [{ degree: "B.S., Computer Science", school: "University of Tennessee, Knoxville" }],
+    items: [{ school: "University of Tennessee, Knoxville", subject: "Computer Science" }],
   },
 });

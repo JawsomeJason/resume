@@ -24,7 +24,7 @@ header,
 section,
 .bar,
 .entry,
-.degree {
+.study {
   display: grid;
   grid-column: pill / end;
   grid-template-columns: subgrid;
@@ -219,7 +219,7 @@ h2 {
   grid-template-columns: calc(189.1 * var(--u)) minmax(0, 1fr);
 }
 
-.degree::before {
+.study::before {
   content: "";
   box-sizing: content-box;
   grid-area: 1 / side / span 2;
@@ -227,22 +227,22 @@ h2 {
   border: calc(0.6 * var(--u)) solid var(--block);
 }
 
-.degree {
+.study {
   grid-template-rows: auto 1fr;
 }
 
-.degree > * {
+.study > * {
   grid-column: field;
   padding-inline-start: var(--indent);
 }
 
-.degree .title {
+.study .title {
   margin-block-start: calc(3 * var(--u));
   font-size: calc(8.8 * var(--u));
   line-height: 1.4;
 }
 
-.school {
+.subject {
   color: var(--dim);
   line-height: 1.6;
 }
@@ -327,7 +327,7 @@ h2 {
     font-size: calc(8 * var(--u));
   }
 
-  .degree::before {
+  .study::before {
     height: auto;
   }
 }

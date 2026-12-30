@@ -47,7 +47,7 @@ export const resumeSchema = z.object({
     items: z.array(z.object({ label: text, level: z.int().min(0).max(10) })).min(1),
   }),
   contact: z.object({ label: text, items: z.array(z.object({ label: text, text, href: link })).min(1) }),
-  education: heading.extend({ items: z.array(z.object({ degree: text, school: text })).min(1) }),
+  education: heading.extend({ items: z.array(z.object({ school: text, subject: text })).min(1) }),
 });
 
 export type Resume = z.infer<typeof resumeSchema>;

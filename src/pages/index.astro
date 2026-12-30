@@ -63,10 +63,10 @@ const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path 
       </Section>
       <Section id="education" heading={education} count={education.items.length}>
         {
-          education.items.map(({ degree, school }) => (
-            <div class="degree">
-              <p class="title">{degree}</p>
-              <p class="school">{school}</p>
+          education.items.map(({ school, subject }) => (
+            <div class="study">
+              <p class="title">{school}</p>
+              <p class="subject">{subject}</p>
             </div>
           ))
         }
